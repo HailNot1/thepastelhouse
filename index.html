@@ -1,0 +1,968 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>The Pastel House — a tiny pastel patisserie</title>
+<meta name="description" content="A small pastel patisserie baking macarons, celebration cakes and Sunday pastries in tiny, hand-finished batches." />
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght,SOFT@0,9..144,300..900,30..100;1,9..144,300..900,30..100&family=Instrument+Serif:ital@0;1&family=Manrope:wght@300;400;500;600;700&family=JetBrains+Mono:wght@300;400&display=swap" rel="stylesheet">
+
+<style>
+/* ──────────────────────────────────────────────────────────────
+   THE PASTEL HOUSE — a pastel patisserie
+   ────────────────────────────────────────────────────────────── */
+
+:root{
+  --cream:      #F7ECDC;
+  --cream-deep: #EEDEC6;
+  --butter:     #F3D98C;
+  --peach:      #F2B9A0;
+  --rose:       #EAA4AD;
+  --rose-deep:  #D48389;
+  --strawberry: #E38493;
+  --pistachio:  #BFCFA6;
+  --lavender:   #CDBDE0;
+  --sky:        #B7CCDE;
+  --ink:        #2A1A22;
+  --ink-soft:   #5B4454;
+  --line:       #D6B98F;
+  --paper:      #FCF5E8;
+
+  --f-display: "Fraunces", "Times New Roman", serif;
+  --f-italic:  "Instrument Serif", serif;
+  --f-body:    "Manrope", ui-sans-serif, system-ui, sans-serif;
+  --f-mono:    "JetBrains Mono", ui-monospace, monospace;
+}
+
+*,*::before,*::after{ box-sizing:border-box; }
+html,body{ margin:0; padding:0; }
+html{ scroll-behavior:smooth; }
+
+body{
+  font-family:var(--f-body);
+  font-weight:400;
+  color:var(--ink);
+  background:var(--cream);
+  -webkit-font-smoothing:antialiased;
+  overflow-x:hidden;
+  line-height:1.55;
+  letter-spacing:.005em;
+}
+
+/* grain overlay */
+body::before{
+  content:""; position:fixed; inset:0;
+  pointer-events:none; z-index:200; opacity:.32;
+  mix-blend-mode:multiply;
+  background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='240' height='240'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 0.2  0 0 0 0 0.15  0 0 0 0 0.18  0 0 0 0.4 0'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>");
+}
+
+/* ambient colour blobs */
+.aura{ position:fixed; inset:0; z-index:-1; pointer-events:none; overflow:hidden; }
+.aura span{ position:absolute; border-radius:50%; filter:blur(90px); opacity:.55; mix-blend-mode:multiply; }
+.aura .a{ width:520px; height:520px; background:var(--rose);     top:-140px; left:-100px; }
+.aura .b{ width:640px; height:640px; background:var(--butter);   top:30%;    right:-180px; animation:drift 22s ease-in-out infinite alternate;}
+.aura .c{ width:480px; height:480px; background:var(--pistachio); bottom:-160px; left:25%; animation:drift 26s 2s ease-in-out infinite alternate-reverse;}
+.aura .d{ width:360px; height:360px; background:var(--lavender); top:55%; left:-80px; animation:drift 30s 4s ease-in-out infinite alternate;}
+@keyframes drift{ from{ transform:translate3d(0,0,0) scale(1);} to{ transform:translate3d(-40px,60px,0) scale(1.12);} }
+
+/* typography */
+h1,h2,h3,h4{
+  font-family:var(--f-display); font-weight:400;
+  letter-spacing:-.02em; line-height:.95;
+  color:var(--ink); margin:0;
+  font-variation-settings:"opsz" 144, "SOFT" 80, "wght" 380;
+}
+h2{ font-size:clamp(2.6rem,6vw,5.2rem); letter-spacing:-.03em; }
+h3{ font-size:clamp(1.6rem,2.4vw,2.2rem); font-variation-settings:"opsz" 40, "SOFT" 100, "wght" 420;}
+em, .it{ font-family:var(--f-italic); font-style:italic; font-weight:400; letter-spacing:-.01em; }
+.eyebrow{
+  font-family:var(--f-mono); font-size:.72rem; font-weight:400;
+  letter-spacing:.24em; text-transform:uppercase; color:var(--ink-soft);
+}
+.rule{ display:inline-block; width:40px; height:1px; background:var(--ink-soft); vertical-align:middle; margin-right:14px; }
+
+.wrap{ max-width:1280px; margin:0 auto; padding:0 32px; }
+section{ position:relative; }
+
+/* ── NAV ─── */
+.nav{
+  position:sticky; top:0; z-index:100; padding:18px 32px;
+  display:grid; grid-template-columns:1fr auto 1fr; align-items:center;
+  backdrop-filter:blur(10px) saturate(140%);
+  -webkit-backdrop-filter:blur(10px) saturate(140%);
+  background:rgba(247,236,220,.6);
+  border-bottom:1px solid rgba(42,26,34,.08);
+}
+.nav .left,.nav .right{ display:flex; gap:28px; align-items:center; }
+.nav .right{ justify-content:flex-end; }
+.nav a{
+  color:var(--ink); text-decoration:none; font-size:.86rem;
+  font-weight:500; letter-spacing:.02em; position:relative; padding:4px 0;
+}
+.nav a::after{ content:""; position:absolute; left:0; bottom:0; width:0; height:1px; background:var(--ink); transition:width .5s cubic-bezier(.77,0,.18,1); }
+.nav a:hover::after{ width:100%; }
+.brand{
+  font-family:var(--f-display); font-size:1.35rem;
+  font-variation-settings:"opsz" 144, "SOFT" 100, "wght" 420;
+  letter-spacing:-.01em; display:flex; align-items:center; gap:10px;
+}
+.brand .dot{
+  width:10px; height:10px; border-radius:50%; background:var(--rose);
+  box-shadow: 14px 0 0 -1px var(--butter), 28px 0 0 -1px var(--pistachio);
+  margin-right:24px;
+}
+.nav .cart{
+  font-family:var(--f-mono); font-size:.72rem; border:1px solid var(--ink);
+  padding:8px 14px; border-radius:999px; background:transparent;
+  text-transform:uppercase; letter-spacing:.2em; cursor:pointer;
+  transition:all .4s ease; color:var(--ink);
+}
+.nav .cart:hover{ background:var(--ink); color:var(--cream); }
+
+/* ── HERO ─── */
+.hero{ padding:80px 32px 40px; position:relative; min-height:88vh; }
+.hero .grid{
+  display:grid; grid-template-columns:1.2fr 1fr; gap:60px;
+  align-items:end; max-width:1280px; margin:0 auto;
+}
+.hero h1{
+  font-size:clamp(3.6rem, 10.2vw, 10.4rem);
+  line-height:.82; letter-spacing:-.045em;
+  font-variation-settings:"opsz" 144, "SOFT" 100, "wght" 350;
+}
+.hero h1 .line{ display:block; }
+.hero h1 .pastel{
+  font-family:var(--f-italic); font-style:italic; font-weight:400;
+  letter-spacing:-.02em; position:relative; display:inline-block;
+}
+.hero h1 .pastel::after{
+  content:""; position:absolute; left:-6px; right:-6px; bottom:.14em;
+  height:.26em; background:var(--rose); z-index:-1;
+  transform:skewY(-1.2deg); opacity:.85;
+}
+.hero .lede{ max-width:30ch; font-size:1.05rem; color:var(--ink-soft); line-height:1.55; margin-top:28px; }
+.hero .cta-row{ margin-top:28px; display:flex; gap:14px; align-items:center; flex-wrap:wrap; }
+.btn{
+  font-family:var(--f-body); font-size:.82rem; font-weight:500;
+  letter-spacing:.12em; text-transform:uppercase;
+  padding:14px 26px; border-radius:999px;
+  border:1px solid var(--ink); background:var(--ink); color:var(--cream);
+  cursor:pointer; text-decoration:none;
+  display:inline-flex; align-items:center; gap:10px;
+  transition:transform .5s cubic-bezier(.2,.9,.2,1), background .4s ease, color .4s ease;
+}
+.btn:hover{ transform:translateY(-2px); background:var(--rose); color:var(--ink); border-color:var(--rose); }
+.btn.ghost{ background:transparent; color:var(--ink); }
+.btn.ghost:hover{ background:var(--ink); color:var(--cream); }
+.btn .arrow{ transition:transform .4s ease; }
+.btn:hover .arrow{ transform:translateX(4px); }
+
+/* hero right — stacked photo composition */
+.still{ position:relative; aspect-ratio: 4/5; margin-bottom:10px; }
+.still .frame{
+  position:absolute; inset:0;
+  border-radius:260px 260px 18px 18px;
+  overflow:hidden;
+  box-shadow: 0 50px 80px -40px rgba(42,26,34,.35), inset 0 0 0 1px rgba(255,255,255,.25);
+  background: linear-gradient(190deg, var(--peach) 0%, var(--rose) 45%, var(--lavender) 100%);
+}
+.still .frame img{ width:100%; height:100%; object-fit:cover; display:block; filter:saturate(1.02); }
+.still .ribbon{
+  position:absolute; top:-20px; right:-20px;
+  background:var(--ink); color:var(--cream);
+  font-family:var(--f-mono); font-size:.7rem;
+  letter-spacing:.22em; text-transform:uppercase;
+  padding:10px 16px; border-radius:999px;
+  transform:rotate(8deg);
+  box-shadow:0 12px 24px -10px rgba(42,26,34,.5);
+  z-index:3;
+}
+.still .meta{
+  position:absolute; bottom:-8px; left:-18px;
+  background:var(--cream); padding:14px 18px;
+  border:1px solid var(--line); border-radius:14px;
+  max-width:240px;
+  box-shadow:0 20px 40px -20px rgba(42,26,34,.2);
+  transform:rotate(-2deg);
+  z-index:3;
+}
+.still .meta .eyebrow{ display:block; margin-bottom:6px;}
+.still .meta em{ font-size:1.25rem; }
+.still .badge{
+  position:absolute; bottom:18%; right:-40px;
+  width:120px; height:120px; border-radius:50%;
+  background:var(--butter); color:var(--ink);
+  display:grid; place-items:center; text-align:center;
+  font-family:var(--f-italic); font-style:italic; line-height:1.05; font-size:1rem;
+  transform:rotate(-8deg);
+  box-shadow:0 20px 40px -20px rgba(42,26,34,.4);
+  border:1px solid rgba(42,26,34,.1);
+  z-index:3;
+  animation:spin 28s linear infinite;
+}
+@keyframes spin{ to{ transform:rotate(352deg);} }
+
+.hero-meta-row{
+  display:grid; grid-template-columns:repeat(4,1fr); gap:40px;
+  margin-top:80px; padding-top:32px;
+  border-top:1px solid rgba(42,26,34,.15); align-items:start;
+}
+.hero-meta-row .cell .k{ font-family:var(--f-mono); font-size:.7rem; letter-spacing:.2em; text-transform:uppercase; color:var(--ink-soft); margin-bottom:8px; }
+.hero-meta-row .cell .v{ font-family:var(--f-display); font-size:1.15rem; line-height:1.3; font-variation-settings:"opsz" 40, "wght" 420; }
+
+/* ── MARQUEE ─── */
+.ticker{
+  overflow:hidden; padding:22px 0;
+  border-top:1px solid rgba(42,26,34,.15);
+  border-bottom:1px solid rgba(42,26,34,.15);
+  background:var(--paper);
+}
+.ticker-track{
+  display:flex; gap:56px; width:max-content;
+  animation:tick 42s linear infinite; white-space:nowrap;
+}
+.ticker-track span{
+  font-family:var(--f-display); font-style:italic;
+  font-size:2.4rem; font-variation-settings:"opsz" 144, "SOFT" 100, "wght" 360;
+  color:var(--ink); display:inline-flex; align-items:center; gap:56px;
+}
+.ticker-track span::after{ content:"✿"; color:var(--rose); font-style:normal; font-size:1.4rem; }
+@keyframes tick{ to{ transform:translateX(-50%);} }
+
+/* ── ABOUT ─── */
+.about{ padding:140px 32px 100px; }
+.about .inner{
+  max-width:1280px; margin:0 auto;
+  display:grid; grid-template-columns:1fr 1.3fr;
+  gap:80px; align-items:start;
+}
+.about .eyebrow{ display:block; margin-bottom:22px; }
+.about h2 .asterisk{ color:var(--peach); font-style:normal; display:inline-block; transform:translateY(-8px); font-size:.7em; }
+.about p.big{
+  font-family:var(--f-display);
+  font-size:clamp(1.4rem,2.1vw,2.05rem); line-height:1.25;
+  font-variation-settings:"opsz" 72, "SOFT" 100, "wght" 330;
+  letter-spacing:-.015em; color:var(--ink); max-width:38ch;
+}
+.about .sig{ margin-top:40px; display:flex; align-items:center; gap:18px; }
+.about .sig .avatar{
+  width:52px; height:52px; border-radius:50%;
+  background: linear-gradient(140deg, var(--peach), var(--rose));
+  position:relative; overflow:hidden;
+}
+.about .sig .avatar::after{ content:""; position:absolute; inset:0; background: radial-gradient(circle at 30% 30%, rgba(255,255,255,.5), transparent 50%); }
+.about .sig .name{ font-family:var(--f-italic); font-style:italic; font-size:1.35rem; }
+.about .sig .role{ font-family:var(--f-mono); font-size:.7rem; letter-spacing:.2em; text-transform:uppercase; color:var(--ink-soft);}
+
+/* ── PALETTE ─── */
+.palette{ padding:40px 32px 140px; }
+.palette .inner{ max-width:1280px; margin:0 auto; }
+.palette .head{
+  display:grid; grid-template-columns:1fr auto; gap:40px;
+  align-items:end; margin-bottom:60px;
+}
+.palette h2{ max-width:16ch; }
+.palette .note{ max-width:32ch; color:var(--ink-soft); font-size:.95rem; }
+.swatches{ display:grid; grid-template-columns:repeat(6,1fr); gap:18px; }
+.swatch{
+  aspect-ratio:3/4; border-radius:12px; padding:16px;
+  display:flex; flex-direction:column; justify-content:flex-end;
+  position:relative; overflow:hidden;
+  box-shadow: inset 0 0 0 1px rgba(42,26,34,.08), 0 20px 40px -30px rgba(42,26,34,.4);
+  transition: transform .6s cubic-bezier(.2,.9,.2,1);
+}
+.swatch:hover{ transform:translateY(-6px) rotate(-1deg); }
+.swatch::before{ content:""; position:absolute; inset:0; background:radial-gradient(140% 80% at 20% 10%, rgba(255,255,255,.6), transparent 50%); }
+.swatch .num{ font-family:var(--f-mono); font-size:.65rem; letter-spacing:.2em; opacity:.6; margin-bottom:2px; }
+.swatch .nm{ font-family:var(--f-italic); font-style:italic; font-size:1.3rem; letter-spacing:-.01em; line-height:1; }
+.swatch .hex{ font-family:var(--f-mono); font-size:.7rem; opacity:.7; margin-top:2px; }
+.s-butter  { background:var(--butter); }
+.s-peach   { background:var(--peach); }
+.s-rose    { background:var(--rose); }
+.s-strawberry{ background:var(--strawberry); color:var(--cream); }
+.s-pistachio{ background:var(--pistachio); }
+.s-lavender{ background:var(--lavender); }
+
+/* ── MENU ─── */
+.menu{
+  padding:120px 32px;
+  background:var(--paper);
+  border-top:1px solid rgba(42,26,34,.08);
+  border-bottom:1px solid rgba(42,26,34,.08);
+}
+.menu .inner{ max-width:1280px; margin:0 auto; }
+.menu .head{
+  display:flex; justify-content:space-between; align-items:end;
+  margin-bottom:60px; gap:40px; flex-wrap:wrap;
+}
+.filters{ display:flex; gap:8px; flex-wrap:wrap; }
+.filters button{
+  border:1px solid rgba(42,26,34,.25); background:transparent;
+  padding:8px 16px; border-radius:999px;
+  font-family:var(--f-mono); font-size:.7rem;
+  letter-spacing:.18em; text-transform:uppercase;
+  cursor:pointer; transition:all .3s ease; color:var(--ink);
+}
+.filters button.on, .filters button:hover{
+  background:var(--ink); color:var(--cream); border-color:var(--ink);
+}
+
+.products{ display:grid; grid-template-columns:repeat(12,1fr); gap:32px; }
+.product{ position:relative; text-decoration:none; color:inherit; transition:transform .6s cubic-bezier(.2,.9,.2,1); }
+.product:hover{ transform:translateY(-8px); }
+.product .photo{
+  aspect-ratio: 4/5; border-radius:8px;
+  overflow:hidden; position:relative;
+  background:var(--cream-deep);
+  box-shadow: 0 30px 60px -40px rgba(42,26,34,.45);
+}
+.product .photo img{
+  width:100%; height:100%; object-fit:cover; display:block;
+  transition:transform 1.2s cubic-bezier(.2,.9,.2,1);
+}
+.product:hover .photo img{ transform:scale(1.05); }
+.product .tag{
+  position:absolute; top:14px; left:14px; z-index:2;
+  font-family:var(--f-mono); font-size:.62rem; letter-spacing:.22em;
+  text-transform:uppercase; background:var(--cream);
+  padding:6px 10px; border-radius:999px; color:var(--ink);
+  border:1px solid rgba(42,26,34,.15);
+  backdrop-filter:blur(4px);
+}
+.product .meta{ display:flex; justify-content:space-between; align-items:baseline; margin-top:18px; gap:14px; }
+.product .nm{ font-family:var(--f-display); font-size:1.15rem; font-variation-settings:"opsz" 40, "wght" 420; }
+.product .nm em{ color:var(--ink); }
+.product .px{ font-family:var(--f-mono); font-size:.78rem; letter-spacing:.04em;}
+.product .cat{ font-family:var(--f-mono); font-size:.68rem; letter-spacing:.2em; text-transform:uppercase; color:var(--ink-soft); margin-top:4px;}
+
+.p1{ grid-column: span 5; }
+.p2{ grid-column: span 4; margin-top:60px; }
+.p3{ grid-column: span 3; }
+.p4{ grid-column: span 4; }
+.p5{ grid-column: span 3; margin-top:40px; }
+.p6{ grid-column: span 5; }
+
+/* ── EDITORIAL QUOTE ─── */
+.editorial{ padding:140px 32px; position:relative; text-align:center; }
+.editorial blockquote{
+  max-width:24ch; margin:0 auto;
+  font-family:var(--f-display);
+  font-size:clamp(2.4rem,5.2vw,4.4rem); line-height:1.06;
+  letter-spacing:-.03em;
+  font-variation-settings:"opsz" 144, "SOFT" 100, "wght" 330;
+}
+.editorial blockquote em{ color:var(--ink); display:block; }
+.editorial .credit{ margin-top:40px; font-family:var(--f-mono); font-size:.72rem; letter-spacing:.22em; text-transform:uppercase; color:var(--ink-soft); }
+.editorial::before,.editorial::after{
+  content:"“"; position:absolute;
+  font-family:var(--f-italic); font-style:italic;
+  font-size:14rem; color:var(--rose); opacity:.4; line-height:1;
+}
+.editorial::before{ top:40px; left:8%; }
+.editorial::after{ content:"”"; bottom:40px; right:8%; }
+
+/* ── JOURNAL ─── */
+.journal{ padding:120px 32px; background:var(--paper); border-top:1px solid rgba(42,26,34,.08); }
+.journal .inner{ max-width:1280px; margin:0 auto; }
+.journal .head{
+  display:flex; justify-content:space-between; align-items:end;
+  margin-bottom:50px; gap:40px; flex-wrap:wrap;
+}
+.posts{ display:grid; grid-template-columns:repeat(3,1fr); gap:40px; }
+.post{ position:relative; text-decoration:none; color:inherit; }
+.post .cover{
+  aspect-ratio:5/4; border-radius:8px;
+  overflow:hidden; position:relative; margin-bottom:20px;
+  transition:transform .6s cubic-bezier(.2,.9,.2,1);
+}
+.post:hover .cover{ transform:translateY(-4px);}
+.post .cover img{ width:100%; height:100%; object-fit:cover; display:block; }
+.post .no{ font-family:var(--f-mono); font-size:.7rem; letter-spacing:.22em; color:var(--ink-soft);}
+.post h3{ margin:10px 0; font-size:1.4rem; }
+.post h3 em{ color:var(--ink);}
+.post .excerpt{ color:var(--ink-soft); font-size:.92rem; max-width:36ch; line-height:1.55; }
+.post .date{ display:block; margin-top:14px; font-family:var(--f-mono); font-size:.7rem; letter-spacing:.2em; text-transform:uppercase; color:var(--ink-soft);}
+
+/* ── INSTAGRAM ─── */
+.gram{ padding:120px 32px; }
+.gram .inner{ max-width:1280px; margin:0 auto; }
+.gram .head{
+  display:flex; justify-content:space-between; align-items:end;
+  margin-bottom:40px; gap:40px; flex-wrap:wrap;
+}
+.gram .handle{
+  display:inline-flex; align-items:center; gap:10px;
+  font-family:var(--f-mono); font-size:.78rem;
+  letter-spacing:.14em; text-transform:uppercase; color:var(--ink);
+  border:1px solid var(--ink); padding:12px 18px; border-radius:999px;
+  text-decoration:none; transition:all .4s ease;
+}
+.gram .handle:hover{ background:var(--ink); color:var(--cream);}
+.grid-ig{
+  display:grid; grid-template-columns:repeat(6,1fr);
+  grid-auto-rows:170px; gap:14px;
+}
+.tile{
+  border-radius:6px; position:relative; overflow:hidden;
+  transition:transform .6s cubic-bezier(.2,.9,.2,1);
+  background:var(--cream-deep);
+}
+.tile img{ width:100%; height:100%; object-fit:cover; display:block; transition:transform 1.2s cubic-bezier(.2,.9,.2,1); }
+.tile:hover img{ transform:scale(1.08); }
+.tile::after{
+  content:""; position:absolute; inset:0;
+  background:linear-gradient(180deg, transparent 60%, rgba(42,26,34,.35));
+  pointer-events:none; opacity:0; transition:opacity .4s ease;
+}
+.tile:hover::after{ opacity:1; }
+.tile .heart{
+  position:absolute; bottom:10px; right:12px;
+  font-family:var(--f-mono); font-size:.68rem;
+  color:var(--cream); background:rgba(42,26,34,.65);
+  padding:4px 8px; border-radius:999px;
+  letter-spacing:.1em; backdrop-filter:blur(4px);
+  z-index:2;
+}
+.t1{ grid-column:span 2; grid-row:span 2; }
+.t2{ grid-column:span 2; }
+.t3{ grid-column:span 2; }
+.t4{ grid-column:span 2; grid-row:span 2; }
+.t5{ grid-column:span 2; }
+.t6{ grid-column:span 2; }
+.t7{ grid-column:span 2; grid-row:span 2; }
+.t8{ grid-column:span 2; }
+.t9{ grid-column:span 2; }
+
+/* ── NEWSLETTER ─── */
+.news{ padding:140px 32px; position:relative; overflow:hidden; }
+.news::before{
+  content:""; position:absolute; inset:0;
+  background:
+    radial-gradient(60% 70% at 20% 30%, var(--rose), transparent 60%),
+    radial-gradient(50% 60% at 80% 70%, var(--butter), transparent 60%),
+    radial-gradient(50% 60% at 50% 100%, var(--pistachio), transparent 60%);
+  opacity:.6; z-index:-1;
+}
+.news .inner{ max-width:900px; margin:0 auto; text-align:center; }
+.news h2{ font-size:clamp(2.8rem,7vw,5.4rem); letter-spacing:-.035em; }
+.news h2 em{ display:block; color:var(--ink);}
+.news p{ color:var(--ink-soft); max-width:44ch; margin:22px auto 0;}
+.news form{
+  margin-top:36px; display:flex; gap:10px; justify-content:center;
+  max-width:460px; margin-left:auto; margin-right:auto;
+  background:var(--cream); padding:8px; border-radius:999px;
+  border:1px solid rgba(42,26,34,.2);
+  box-shadow: 0 20px 50px -30px rgba(42,26,34,.5);
+}
+.news input{
+  flex:1; border:0; background:transparent;
+  padding:14px 18px; font-family:var(--f-body); font-size:.92rem;
+  color:var(--ink); outline:none;
+}
+.news input::placeholder{ color:var(--ink-soft); font-style:italic; font-family:var(--f-italic);}
+.news button{
+  border:0; background:var(--ink); color:var(--cream);
+  padding:12px 22px; border-radius:999px;
+  font-family:var(--f-body); font-weight:600;
+  letter-spacing:.08em; text-transform:uppercase; font-size:.74rem;
+  cursor:pointer; transition:background .4s ease, transform .4s ease;
+}
+.news button:hover{ background:var(--rose); color:var(--ink); transform:translateY(-1px); }
+.news .fine{ margin-top:18px; font-family:var(--f-mono); font-size:.68rem; letter-spacing:.2em; text-transform:uppercase; color:var(--ink-soft);}
+
+/* ── FOOTER ─── */
+.foot{ background:var(--ink); color:var(--cream); padding:100px 32px 30px; position:relative; }
+.foot .big{
+  font-family:var(--f-display);
+  font-size:clamp(5rem,18vw,18rem);
+  line-height:.85; letter-spacing:-.05em;
+  font-variation-settings:"opsz" 144, "SOFT" 100, "wght" 320;
+  white-space:nowrap; overflow:hidden;
+}
+.foot .big em{ color:var(--rose); display:inline-block; }
+.foot .cols{
+  max-width:1280px; margin:80px auto 0;
+  display:grid; grid-template-columns:2fr 1fr 1fr 1fr;
+  gap:40px; padding-bottom:40px;
+  border-bottom:1px solid rgba(247,236,220,.2);
+}
+.foot h4{
+  color:var(--cream); font-family:var(--f-mono); font-size:.7rem;
+  letter-spacing:.2em; text-transform:uppercase;
+  font-weight:400; margin-bottom:18px; opacity:.7;
+}
+.foot ul{ list-style:none; padding:0; margin:0; display:flex; flex-direction:column; gap:10px;}
+.foot a{ color:var(--cream); text-decoration:none; font-size:.95rem; opacity:.85; transition:opacity .3s, color .3s; }
+.foot a:hover{ opacity:1; color:var(--rose);}
+.foot .about p{ max-width:34ch; color:rgba(247,236,220,.7); font-size:.95rem; line-height:1.55; }
+.foot .about .mark{
+  font-family:var(--f-display); font-size:1.6rem;
+  display:flex; align-items:center; gap:10px; margin-bottom:18px;
+  font-variation-settings:"opsz" 144, "SOFT" 100, "wght" 420;
+}
+.foot .bottom{
+  max-width:1280px; margin:20px auto 0;
+  display:flex; justify-content:space-between; flex-wrap:wrap; gap:16px;
+  font-family:var(--f-mono); font-size:.68rem;
+  letter-spacing:.2em; text-transform:uppercase;
+  color:rgba(247,236,220,.6);
+}
+
+/* ── RESPONSIVE ─── */
+@media (max-width:980px){
+  .nav{ grid-template-columns:1fr auto; }
+  .nav .left{ display:none; }
+  .hero .grid{ grid-template-columns:1fr; gap:40px; }
+  .hero-meta-row{ grid-template-columns:repeat(2,1fr); gap:24px;}
+  .about .inner{ grid-template-columns:1fr; gap:40px; }
+  .swatches{ grid-template-columns:repeat(3,1fr); }
+  .products{ grid-template-columns:repeat(6,1fr); gap:20px;}
+  .p1,.p2,.p3,.p4,.p5,.p6{ grid-column:span 3; margin-top:0;}
+  .posts{ grid-template-columns:1fr; }
+  .grid-ig{ grid-template-columns:repeat(3,1fr); grid-auto-rows:140px; }
+  .t1,.t4,.t7{ grid-column:span 3; grid-row:span 2; }
+  .t2,.t3,.t5,.t6,.t8,.t9{ grid-column:span 3; grid-row:span 1; }
+  .foot .cols{ grid-template-columns:1fr 1fr; }
+  .still .badge{ right:-8px; width:96px; height:96px; font-size:.85rem;}
+}
+@media (max-width:560px){
+  .swatches{ grid-template-columns:repeat(2,1fr); }
+  .filters{ display:none; }
+  .editorial::before,.editorial::after{ display:none; }
+  .foot .cols{ grid-template-columns:1fr; }
+}
+
+.reveal{ opacity:0; transform:translateY(24px); transition: opacity .9s ease, transform 1s cubic-bezier(.2,.9,.2,1); }
+.reveal.on{ opacity:1; transform:none; }
+::selection{ background:var(--rose); color:var(--ink); }
+</style>
+</head>
+<body>
+
+<div class="aura" aria-hidden="true">
+  <span class="a"></span><span class="b"></span><span class="c"></span><span class="d"></span>
+</div>
+
+<!-- NAV -->
+<nav class="nav">
+  <div class="left">
+    <a href="#menu">The Menu</a>
+    <a href="#journal">Journal</a>
+    <a href="#about">Our Story</a>
+  </div>
+  <a href="#" class="brand" aria-label="The Pastel House">
+    <span class="dot" aria-hidden="true"></span>
+    The&nbsp;Pastel&nbsp;House
+  </a>
+  <div class="right">
+    <a href="https://www.instagram.com/thepastelhouse_/" target="_blank" rel="noopener">@thepastelhouse_</a>
+    <button class="cart">Box · 0</button>
+  </div>
+</nav>
+
+<!-- HERO -->
+<header class="hero">
+  <div class="grid">
+    <div>
+      <div class="eyebrow reveal"><span class="rule"></span>A tiny patisserie · batch no.07 · spring</div>
+      <h1 class="reveal" style="transition-delay:.1s">
+        <span class="line">Baked softly,</span>
+        <span class="line">served <span class="pastel">pink</span>.</span>
+      </h1>
+      <p class="lede reveal" style="transition-delay:.2s">
+        Macarons, celebration cakes and Sunday pastries — hand-finished
+        in tiny batches from a tiled home kitchen somewhere between
+        rose and butter.
+      </p>
+      <div class="cta-row reveal" style="transition-delay:.3s">
+        <a class="btn" href="#menu">See the menu <span class="arrow">→</span></a>
+        <a class="btn ghost" href="#about">Order a cake</a>
+      </div>
+    </div>
+
+    <div class="still reveal" style="transition-delay:.15s">
+      <div class="frame">
+        <img src="https://images.unsplash.com/photo-1547736719-3663a61ac4bb?auto=format&fit=crop&w=1200&q=80" alt="A soft pink iced cake, whole, on a pastel background" loading="eager" />
+      </div>
+      <div class="ribbon">Fresh · weekly</div>
+      <div class="badge">baked<br/>softly<br/>·<br/>pink no.07</div>
+      <div class="meta">
+        <span class="eyebrow">The House Cake</span>
+        <em>Strawberry-rose, 6&quot; round</em>
+      </div>
+    </div>
+  </div>
+
+  <div class="hero-meta-row">
+    <div class="cell reveal"><div class="k">Kitchen</div><div class="v">A home bakery,<br/>open by order</div></div>
+    <div class="cell reveal" style="transition-delay:.1s"><div class="k">Made</div><div class="v">By hand, in batches<br/>of fewer than forty</div></div>
+    <div class="cell reveal" style="transition-delay:.2s"><div class="k">Philosophy</div><div class="v">Soft colour, real<br/>butter, unhurried</div></div>
+    <div class="cell reveal" style="transition-delay:.3s"><div class="k">Pick-up</div><div class="v">Fridays &amp; Sundays<br/>or couriered locally</div></div>
+  </div>
+</header>
+
+<!-- MARQUEE -->
+<div class="ticker" aria-hidden="true">
+  <div class="ticker-track">
+    <span>macarons</span><span>celebration cakes</span><span>butter &amp; rose</span>
+    <span>cream-filled pastries</span><span>slow Sundays</span><span>pistachio &amp; honey</span>
+    <span>macarons</span><span>celebration cakes</span><span>butter &amp; rose</span>
+    <span>cream-filled pastries</span><span>slow Sundays</span><span>pistachio &amp; honey</span>
+  </div>
+</div>
+
+<!-- ABOUT -->
+<section class="about" id="about">
+  <div class="inner">
+    <div>
+      <span class="eyebrow reveal"><span class="rule"></span>About · 001</span>
+      <h2 class="reveal" style="transition-delay:.05s">
+        A little <em>love letter</em> <span class="asterisk">✻</span><br/>baked on a Sunday.
+      </h2>
+    </div>
+    <div>
+      <p class="big reveal">
+        The Pastel House started as a tiled home kitchen, a hand mixer,
+        and a long list of cakes we wanted to taste. Everything is made
+        in small batches the day before it reaches you —
+        <em>real butter, good vanilla, a softer palette.</em>
+        We keep the menu short on purpose.
+      </p>
+      <div class="sig reveal" style="transition-delay:.1s">
+        <div class="avatar"></div>
+        <div>
+          <div class="name">Rithika &amp; the tiny kitchen</div>
+          <div class="role">Baker · Founder</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PALETTE -->
+<section class="palette">
+  <div class="inner">
+    <div class="head">
+      <div>
+        <span class="eyebrow reveal"><span class="rule"></span>The house palette · spring</span>
+        <h2 class="reveal" style="transition-delay:.05s">Six flavours we <em>bake</em> in.</h2>
+      </div>
+      <p class="note reveal" style="transition-delay:.1s">
+        Our seasonal menu follows a small palette of flavours — never
+        too sweet, never too loud. This is what we&rsquo;re baking in
+        right now.
+      </p>
+    </div>
+
+    <div class="swatches">
+      <div class="swatch s-butter reveal"><div class="num">01</div><div class="nm">Brown&nbsp;Butter</div><div class="hex">#F3D98C</div></div>
+      <div class="swatch s-peach reveal" style="transition-delay:.05s"><div class="num">02</div><div class="nm">Peche</div><div class="hex">#F2B9A0</div></div>
+      <div class="swatch s-rose reveal" style="transition-delay:.1s"><div class="num">03</div><div class="nm">Dusty&nbsp;Rose</div><div class="hex">#EAA4AD</div></div>
+      <div class="swatch s-strawberry reveal" style="transition-delay:.15s"><div class="num">04</div><div class="nm">Strawberry&nbsp;Jam</div><div class="hex">#E38493</div></div>
+      <div class="swatch s-pistachio reveal" style="transition-delay:.2s"><div class="num">05</div><div class="nm">Pistachio</div><div class="hex">#BFCFA6</div></div>
+      <div class="swatch s-lavender reveal" style="transition-delay:.25s"><div class="num">06</div><div class="nm">Lavender&nbsp;Honey</div><div class="hex">#CDBDE0</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- MENU -->
+<section class="menu" id="menu">
+  <div class="inner">
+    <div class="head">
+      <div>
+        <span class="eyebrow reveal"><span class="rule"></span>The menu · spring 26</span>
+        <h2 class="reveal" style="transition-delay:.05s">What&rsquo;s on the <em>tray</em> this week.</h2>
+      </div>
+      <div class="filters reveal" style="transition-delay:.1s">
+        <button class="on">All · 6</button>
+        <button>Cakes</button>
+        <button>Macarons</button>
+        <button>Pastries</button>
+        <button>Boxes</button>
+      </div>
+    </div>
+
+    <div class="products">
+
+      <a href="#" class="product p1 reveal">
+        <div class="photo">
+          <img src="https://images.unsplash.com/photo-1547736719-3663a61ac4bb?auto=format&fit=crop&w=900&q=80" alt="A pastel pink iced cake" loading="lazy" />
+          <span class="tag">Signature · 001</span>
+        </div>
+        <div class="meta">
+          <div>
+            <div class="nm"><em>Strawberry</em> Rose Cake</div>
+            <div class="cat">Cake · 6" round, serves 8</div>
+          </div>
+          <div class="px">₹&nbsp;1,420</div>
+        </div>
+      </a>
+
+      <a href="#" class="product p2 reveal" style="transition-delay:.05s">
+        <div class="photo">
+          <img src="https://images.unsplash.com/photo-1490368168320-00b82f60dd71?auto=format&fit=crop&w=900&q=80" alt="Pink macarons stacked on a pink plate" loading="lazy" />
+          <span class="tag">Bestseller</span>
+        </div>
+        <div class="meta">
+          <div>
+            <div class="nm"><em>Rose</em> Macarons, box of 6</div>
+            <div class="cat">Macaron · rose · raspberry</div>
+          </div>
+          <div class="px">₹&nbsp;640</div>
+        </div>
+      </a>
+
+      <a href="#" class="product p3 reveal" style="transition-delay:.1s">
+        <div class="photo">
+          <img src="https://images.unsplash.com/photo-1644865439228-49106cb7b601?auto=format&fit=crop&w=900&q=80" alt="Close up of a pink cake with rainbow sprinkles" loading="lazy" />
+          <span class="tag">Small batch</span>
+        </div>
+        <div class="meta">
+          <div>
+            <div class="nm">Sprinkle <em>Funfetti</em></div>
+            <div class="cat">Cake · 5" round, serves 6</div>
+          </div>
+          <div class="px">₹&nbsp;1,180</div>
+        </div>
+      </a>
+
+      <a href="#" class="product p4 reveal" style="transition-delay:.15s">
+        <div class="photo">
+          <img src="https://images.unsplash.com/photo-1558024920-b41e1887dc32?auto=format&fit=crop&w=900&q=80" alt="A trio of pastel macarons, peach, pink and green" loading="lazy" />
+          <span class="tag">House trio</span>
+        </div>
+        <div class="meta">
+          <div>
+            <div class="nm">The <em>Pastel</em> Trio, 12 pc</div>
+            <div class="cat">Macaron · pistachio, rose, peche</div>
+          </div>
+          <div class="px">₹&nbsp;1,240</div>
+        </div>
+      </a>
+
+      <a href="#" class="product p5 reveal" style="transition-delay:.2s">
+        <div class="photo">
+          <img src="https://images.unsplash.com/photo-1676270470632-fc483c6e7d3f?auto=format&fit=crop&w=900&q=80" alt="A golden pastry held between two hands" loading="lazy" />
+          <span class="tag">Fridays only</span>
+        </div>
+        <div class="meta">
+          <div>
+            <div class="nm">Morning <em>Pastry</em> Box</div>
+            <div class="cat">Pastry · 6pc · butter + honey</div>
+          </div>
+          <div class="px">₹&nbsp;980</div>
+        </div>
+      </a>
+
+      <a href="#" class="product p6 reveal" style="transition-delay:.25s">
+        <div class="photo">
+          <img src="https://images.unsplash.com/photo-1520954052043-8527729d0817?auto=format&fit=crop&w=900&q=80" alt="Three pastel macarons on a ceramic plate" loading="lazy" />
+          <span class="tag">New · no.07</span>
+        </div>
+        <div class="meta">
+          <div>
+            <div class="nm"><em>Lavender</em> Honey Macs</div>
+            <div class="cat">Macaron · 9pc · honey buttercream</div>
+          </div>
+          <div class="px">₹&nbsp;860</div>
+        </div>
+      </a>
+
+    </div>
+  </div>
+</section>
+
+<!-- EDITORIAL -->
+<section class="editorial">
+  <blockquote class="reveal">
+    We bake the way we&rsquo;d want to <em>be baked for</em>.
+  </blockquote>
+  <div class="credit reveal" style="transition-delay:.1s">— pinned over the oven</div>
+</section>
+
+<!-- JOURNAL -->
+<section class="journal" id="journal">
+  <div class="inner">
+    <div class="head">
+      <div>
+        <span class="eyebrow reveal"><span class="rule"></span>Journal · kitchen notes</span>
+        <h2 class="reveal" style="transition-delay:.05s">Stories from <em>the tiny kitchen</em>.</h2>
+      </div>
+      <a href="#" class="btn ghost reveal" style="transition-delay:.1s">Read all →</a>
+    </div>
+
+    <div class="posts">
+      <a href="#" class="post reveal">
+        <div class="cover"><img src="https://images.unsplash.com/photo-1490368168320-00b82f60dd71?auto=format&fit=crop&w=900&q=80" alt="A plate of pink macarons" loading="lazy"/></div>
+        <span class="no">no.014 · recipe</span>
+        <h3>A softer <em>rose macaron</em>, five years in.</h3>
+        <p class="excerpt">On the humidity of this city, why our shells took a year to stop cracking, and the exact minute we take them out of the oven.</p>
+        <span class="date">12 April 2026 · 6 min</span>
+      </a>
+
+      <a href="#" class="post reveal" style="transition-delay:.1s">
+        <div class="cover"><img src="https://images.unsplash.com/photo-1644865439228-49106cb7b601?auto=format&fit=crop&w=900&q=80" alt="Pink sprinkle cake" loading="lazy"/></div>
+        <span class="no">no.013 · colour</span>
+        <h3>How we mix a <em>true pastel</em> pink.</h3>
+        <p class="excerpt">A short, unscientific study in beetroot powder, raspberry reduction, a drop of rosewater, and why we never reach for the bottled dye.</p>
+        <span class="date">28 March 2026 · 9 min</span>
+      </a>
+
+      <a href="#" class="post reveal" style="transition-delay:.2s">
+        <div class="cover"><img src="https://images.unsplash.com/photo-1676270470632-fc483c6e7d3f?auto=format&fit=crop&w=900&q=80" alt="A pastry held in hands" loading="lazy"/></div>
+        <span class="no">no.012 · at the kitchen</span>
+        <h3>A <em>Sunday morning</em> in the tiny kitchen.</h3>
+        <p class="excerpt">What Saturday night looks like the week before a big box goes out — the lists, the proofing tray, the playlist, the four a.m. croissants.</p>
+        <span class="date">15 March 2026 · 4 min</span>
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- INSTAGRAM -->
+<section class="gram" id="gram">
+  <div class="inner">
+    <div class="head">
+      <div>
+        <span class="eyebrow reveal"><span class="rule"></span>On the feed</span>
+        <h2 class="reveal" style="transition-delay:.05s">Tagged <em>@thepastelhouse_</em></h2>
+      </div>
+      <a href="https://www.instagram.com/thepastelhouse_/" target="_blank" rel="noopener" class="handle reveal" style="transition-delay:.1s">
+        ◌ follow the kitchen →
+      </a>
+    </div>
+
+    <div class="grid-ig">
+      <a class="tile t1 reveal" href="https://www.instagram.com/thepastelhouse_/" target="_blank" rel="noopener">
+        <img src="https://images.unsplash.com/photo-1547736719-3663a61ac4bb?auto=format&fit=crop&w=900&q=80" alt="Pink iced cake" loading="lazy"/>
+        <span class="heart">♡ 2,148</span>
+      </a>
+      <a class="tile t2 reveal" style="transition-delay:.05s" href="https://www.instagram.com/thepastelhouse_/" target="_blank" rel="noopener">
+        <img src="https://images.unsplash.com/photo-1490368168320-00b82f60dd71?auto=format&fit=crop&w=700&q=80" alt="Pink macarons" loading="lazy"/>
+        <span class="heart">♡ 1,022</span>
+      </a>
+      <a class="tile t3 reveal" style="transition-delay:.1s" href="https://www.instagram.com/thepastelhouse_/" target="_blank" rel="noopener">
+        <img src="https://images.unsplash.com/photo-1558024920-b41e1887dc32?auto=format&fit=crop&w=700&q=80" alt="Three pastel macarons" loading="lazy"/>
+        <span class="heart">♡ 864</span>
+      </a>
+      <a class="tile t4 reveal" style="transition-delay:.15s" href="https://www.instagram.com/thepastelhouse_/" target="_blank" rel="noopener">
+        <img src="https://images.unsplash.com/photo-1644865439228-49106cb7b601?auto=format&fit=crop&w=900&q=80" alt="Pink sprinkle cake" loading="lazy"/>
+        <span class="heart">♡ 3,412</span>
+      </a>
+      <a class="tile t5 reveal" style="transition-delay:.2s" href="https://www.instagram.com/thepastelhouse_/" target="_blank" rel="noopener">
+        <img src="https://images.unsplash.com/photo-1676270470632-fc483c6e7d3f?auto=format&fit=crop&w=700&q=80" alt="A pastry in hands" loading="lazy"/>
+        <span class="heart">♡ 1,390</span>
+      </a>
+      <a class="tile t6 reveal" style="transition-delay:.25s" href="https://www.instagram.com/thepastelhouse_/" target="_blank" rel="noopener">
+        <img src="https://images.unsplash.com/photo-1520954052043-8527729d0817?auto=format&fit=crop&w=700&q=80" alt="Three macarons" loading="lazy"/>
+        <span class="heart">♡ 702</span>
+      </a>
+      <a class="tile t7 reveal" style="transition-delay:.3s" href="https://www.instagram.com/thepastelhouse_/" target="_blank" rel="noopener">
+        <img src="https://images.unsplash.com/photo-1490368168320-00b82f60dd71?auto=format&fit=crop&w=900&q=80" alt="Pink macarons close up" loading="lazy"/>
+        <span class="heart">♡ 4,808</span>
+      </a>
+      <a class="tile t8 reveal" style="transition-delay:.35s" href="https://www.instagram.com/thepastelhouse_/" target="_blank" rel="noopener">
+        <img src="https://images.unsplash.com/photo-1547736719-3663a61ac4bb?auto=format&fit=crop&w=700&q=80" alt="Pink cake" loading="lazy"/>
+        <span class="heart">♡ 1,612</span>
+      </a>
+      <a class="tile t9 reveal" style="transition-delay:.4s" href="https://www.instagram.com/thepastelhouse_/" target="_blank" rel="noopener">
+        <img src="https://images.unsplash.com/photo-1558024920-b41e1887dc32?auto=format&fit=crop&w=700&q=80" alt="Pastel macaron trio" loading="lazy"/>
+        <span class="heart">♡ 948</span>
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- NEWSLETTER -->
+<section class="news">
+  <div class="inner">
+    <span class="eyebrow reveal"><span class="rule"></span>The house letter</span>
+    <h2 class="reveal" style="transition-delay:.05s">Weekly menu, <em>softly sent.</em></h2>
+    <p class="reveal" style="transition-delay:.1s">A letter, once a week, with what&rsquo;s on the tray, the order
+      window, and the occasional recipe. No noise, promise.</p>
+    <form class="reveal" style="transition-delay:.15s" onsubmit="event.preventDefault(); const b=this.querySelector('button'); b.textContent='welcome ♡'; this.querySelector('input').value='';">
+      <input type="email" required placeholder="your softest email address" aria-label="Email" />
+      <button type="submit">Subscribe</button>
+    </form>
+    <div class="fine reveal" style="transition-delay:.2s">No spam · Unsubscribe in one tap</div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer class="foot">
+  <div class="big" aria-hidden="true"><em>the pastel house</em> ✻ baked softly ·</div>
+
+  <div class="cols">
+    <div class="about">
+      <div class="mark"><span style="width:10px;height:10px;background:var(--rose);border-radius:50%;display:inline-block"></span> The Pastel House</div>
+      <p>A tiny home patisserie baking macarons, celebration cakes and Sunday pastries in small, hand-finished batches. Pick-up Fridays &amp; Sundays, local courier by request.</p>
+    </div>
+
+    <div>
+      <h4>Menu</h4>
+      <ul>
+        <li><a href="#">Cakes</a></li>
+        <li><a href="#">Macarons</a></li>
+        <li><a href="#">Pastries</a></li>
+        <li><a href="#">Custom orders</a></li>
+        <li><a href="#">Gift boxes</a></li>
+      </ul>
+    </div>
+
+    <div>
+      <h4>Kitchen</h4>
+      <ul>
+        <li><a href="#">Our story</a></li>
+        <li><a href="#">Journal</a></li>
+        <li><a href="#">Visit us</a></li>
+        <li><a href="#">Wholesale</a></li>
+      </ul>
+    </div>
+
+    <div>
+      <h4>Elsewhere</h4>
+      <ul>
+        <li><a href="https://www.instagram.com/thepastelhouse_/" target="_blank" rel="noopener">Instagram ↗</a></li>
+        <li><a href="#">Pinterest ↗</a></li>
+        <li><a href="#">Spotify ↗</a></li>
+        <li><a href="#">Contact</a></li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="bottom">
+    <div>© 2026 The Pastel House</div>
+    <div>Allergens · Orders · Terms</div>
+    <div>Baked softly · site by the kitchen ✻</div>
+  </div>
+</footer>
+
+<script>
+  const io = new IntersectionObserver((entries)=>{
+    entries.forEach(e=>{
+      if(e.isIntersecting){ e.target.classList.add('on'); io.unobserve(e.target); }
+    });
+  }, {threshold:.12, rootMargin:'0px 0px -40px 0px'});
+  document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
+
+  document.querySelectorAll('.filters button').forEach(b=>{
+    b.addEventListener('click', ()=>{
+      document.querySelectorAll('.filters button').forEach(x=>x.classList.remove('on'));
+      b.classList.add('on');
+    });
+  });
+
+  const cart = document.querySelector('.nav .cart');
+  cart.addEventListener('click',()=>{
+    cart.animate(
+      [{transform:'scale(1)'},{transform:'scale(.92) rotate(-2deg)'},{transform:'scale(1)'}],
+      {duration:400, easing:'cubic-bezier(.2,.9,.2,1)'}
+    );
+  });
+</script>
+</body>
+</html>
